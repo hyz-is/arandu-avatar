@@ -1,5 +1,11 @@
 # Upgrade Guide
 
+## v0.4.0
+
+Nothing to do. The new package `github.com/hyz-is/arandu-avatar/photo` is there for
+an application that keeps photos that are not avatars; the avatar, its table, its
+routes and its components are as they were.
+
 ## v0.3.2
 
 Nothing to do. The "Carinha" drawing now draws its mouth when it is the smile; a

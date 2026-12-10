@@ -394,6 +394,29 @@ database or session store.
 6. The variants are written under keys the server generates; the row names the new
    version; the old files are removed after that.
 
+## A photo that is not a face: `photo`
+
+The package `github.com/hyz-is/arandu-avatar/photo` is the same pipeline without
+the square, for the pictures an application keeps of things rather than of
+people -- a shop front, a dish, a room. It holds no table, opens no file and makes
+no request: the application stores the frames on its own disk.
+
+```go
+import "github.com/hyz-is/arandu-avatar/photo"
+
+fitted, err := photo.Fit(body, []int{480, 960, 1600}, photo.Limits{MaxPixels: 40_000_000})
+// fitted.Frames: the photo with its longer side at 480, 960 and 1600 pixels,
+// ascending, each with its Width and Height; never larger than it came, so a
+// 1000-pixel photo gives 480, 960 and 1000.
+```
+
+Steps 2 to 5 above are what a photo goes through, the cut aside: the type by its
+bytes, the ceiling before a pixel is decoded, the EXIF orientation, and the encoding
+again that leaves no EXIF, GPS, thumbnail or comment in any frame. A photo somebody
+took at home and sent as their business's says nothing about where the home is.
+`photo.Bounds(width, height, side)` is the size `Fit` gives without decoding, for
+the `width`, `height` and `srcset` of an `<img>`.
+
 ## Install it with an assistant
 
 `.agents/skills/avatar-package/` carries the wiring, the migration step and the
