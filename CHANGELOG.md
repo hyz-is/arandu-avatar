@@ -10,6 +10,24 @@ a release is corrected by another release and never by moving a tag.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+
+### Added
+
+- `Picture.PNG(side)` draws the drawing as a PNG of `side` pixels (`MinPNGSide` 16 to
+  `MaxPNGSide` 1024, `ErrPNGSide` otherwise), for a screen that has no SVG, such as a native
+  application. It reads the SVG `Picture.SVG` writes and draws that same picture again as pixels
+  (flat colour, the sunset's two gradients, the letters of the initials in a bold Go font), so
+  the two forms cannot disagree: there is no second drawing of any style. The same seed is the
+  same PNG, byte for byte. A photo is not drawn here, `Open` serves it.
+- Tests that draw every style and compare the PNG with the colours the SVG writes.
+
+### Changed
+
+- `golang.org/x/text` is now an indirect requirement, because the Go font is read by
+  `golang.org/x/image/font/opentype`. It is pure Go and `x/image` remains the only direct
+  third-party dependency.
+
 ## [0.3.2] - 2026-11-26
 
 ### Fixed

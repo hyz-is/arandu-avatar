@@ -1,5 +1,12 @@
 # Upgrade Guide
 
+## v0.5.0
+
+Nothing to do. `Picture.PNG(side)` is new: it answers the drawing as a PNG, for a client that
+cannot draw SVG. Serve it behind the same policy as the photo (the owner's picture is
+`Picture`, and the style a person may preview is `Picture.Style`). `go.sum` gains
+`golang.org/x/text`, which `go mod tidy` adds by itself.
+
 ## v0.3.2
 
 Nothing to do. The "Carinha" drawing now draws its mouth when it is the smile; a

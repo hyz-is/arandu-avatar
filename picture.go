@@ -3,6 +3,7 @@ package avatar
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"html/template"
 	"net/url"
 	"strconv"
@@ -91,6 +92,27 @@ func (p Picture) SVG() template.HTML {
 // hold. A page whose Content-Security-Policy has no data: in img-src cannot show
 // it; SVG does not need one.
 func (p Picture) DataURI() string { return art.DataURI(p.style(), p.input()) }
+
+// PNG is the drawing as a PNG of side pixels, for a screen that has no SVG: the
+// same picture SVG draws, flat colour and nothing else, so the two never differ.
+// A photo is not drawn here: ask Open for it. The side is from MinPNGSide to
+// MaxPNGSide, and ErrPNGSide says it is not.
+func (p Picture) PNG(side int) ([]byte, error) {
+	out, err := art.RenderPNG(p.style(), p.input(), side)
+	if errors.Is(err, art.ErrPNGSide) {
+		return nil, ErrPNGSide
+	}
+	return out, err
+}
+
+// The sides PNG draws, in pixels.
+const (
+	MinPNGSide = art.MinPNG
+	MaxPNGSide = art.MaxPNG
+)
+
+// ErrPNGSide is a side outside MinPNGSide..MaxPNGSide.
+var ErrPNGSide = errors.New("avatar: the side of a picture is between 16 and 1024 pixels")
 
 // Initials are the letters of the owner's name: the first and the last word of a
 // person's, and the first two words of an organization's.

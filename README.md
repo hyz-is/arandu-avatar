@@ -173,7 +173,9 @@ nothing when `Alt: "-"` says it sits beside the name.
 When all that is wanted is an address -- for an `<img src>`, an e-mail, a
 stylesheet -- `avatarModule.URL(ctx, who, owner, 64)` answers the photo's address,
 or the drawing as a `data:` address when there is no photo. `Picture` also offers
-`SVG()`, `DataURI()`, `URL(size)`, `Srcset()`, `Initials()` and `Source`.
+`SVG()`, `DataURI()`, `PNG(side)`, `URL(size)`, `Srcset()`, `Initials()` and `Source`. `PNG`
+is the drawing as pixels, for a native application that has no SVG: it draws the same picture
+`SVG` writes, from 16 to 1024 pixels a side.
 
 ## Change it
 
