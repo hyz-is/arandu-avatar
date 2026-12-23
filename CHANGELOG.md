@@ -28,6 +28,23 @@ a release is corrected by another release and never by moving a tag.
   `golang.org/x/image/font/opentype`. It is pure Go and `x/image` remains the only direct
   third-party dependency.
 
+## [0.4.0] - 2026-12-10
+
+### Added
+
+- The package `photo`: `photo.Fit` turns an uploaded photo that is not a square
+  avatar -- a shop front, a dish, a room -- into a frame per side asked for, its
+  proportions kept and never larger than it came, through the avatar's own
+  pipeline: the type read from the bytes, the declared size held against
+  `Limits.MaxPixels` before decoding, the EXIF orientation applied, and the photo
+  encoded again, so no frame carries EXIF, GPS, a thumbnail or a comment.
+  `photo.Bounds` is the size `Fit` gives, without decoding. The first application
+  to use it is Guiaponto, whose business photos were served with the GPS of the
+  phone that took them. It scales a photo while it is still stored the way the
+  camera wrote it and turns only the scaled copy upright, so a phone's portrait
+  photo is not walked pixel by pixel at full size. `Process`, the avatar's square,
+  is unchanged.
+
 ## [0.3.2] - 2026-11-26
 
 ### Fixed

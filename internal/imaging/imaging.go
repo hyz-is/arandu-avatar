@@ -248,25 +248,7 @@ func (o orientedImage) Bounds() image.Rectangle {
 }
 
 func (o orientedImage) At(x, y int) color.Color {
-	var sx, sy int
-	switch o.orientation {
-	case 2: // mirrored horizontally
-		sx, sy = o.w-1-x, y
-	case 3: // rotated 180
-		sx, sy = o.w-1-x, o.h-1-y
-	case 4: // mirrored vertically
-		sx, sy = x, o.h-1-y
-	case 5: // transposed
-		sx, sy = y, x
-	case 6: // rotated 90 clockwise
-		sx, sy = y, o.h-1-x
-	case 7: // transversed
-		sx, sy = o.w-1-y, o.h-1-x
-	case 8: // rotated 90 counter-clockwise
-		sx, sy = o.w-1-y, x
-	default:
-		sx, sy = x, y
-	}
+	sx, sy := o.source(x, y)
 	b := o.src.Bounds()
 	return o.src.At(b.Min.X+sx, b.Min.Y+sy)
 }
